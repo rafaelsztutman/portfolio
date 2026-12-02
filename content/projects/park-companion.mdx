@@ -1,0 +1,143 @@
+---
+title: "Park Companion"
+slug: "park-companion"
+summary: "A concept for an AI helper inside a theme-park app, shown on one family's day at a Disney park. It plans the day, adapts when plans change, and makes room for the moments a family remembers, while a parent decides. A case study from guest evidence to a working phone and watch prototype."
+tags:
+  - "AI Agents"
+  - "Product Discovery"
+  - "Interactive Demo"
+  - "Guest Experience"
+tech_stack:
+  - "JavaScript"
+  - "Node.js"
+  - "Python"
+  - "Playwright"
+  - "Claude Code"
+  - "ElevenLabs"
+  - "ffmpeg"
+demo_url: "https://rafaeloliveira.xyz/projects/park-companion/prototype.html"
+date: "2026-12-02"
+status: "published"
+featured: false
+---
+
+## What it does
+
+Park Companion is a concept for an AI helper inside a theme-park app. The
+films and the prototype show it on one family's day at a Disney park: two
+parents, a fifteen-year-old who wants every big ride, and a three-year-old
+on her first visit.
+
+At home, the helper asks a few questions and builds the trip, with one row
+for each person. In the park it gives one calm next step on the phone and a
+soft tap on the watch. When a ride closes, it re-plans before anyone asks
+and says why. It gives the big rides and the small child their turn in the
+same day. And it makes room for the moments a family remembers: a
+first-visit button at City Hall, a character meeting with the phone put
+away, a goodnight with one line for each person. A parent decides
+everything that books or buys.
+
+<video
+  controls
+  playsInline
+  preload="metadata"
+  poster="/projects/park-companion/film-poster.jpg"
+  className="my-6 w-full rounded-lg border border-border/50"
+  aria-label="A two-minute narrated film with captions: what the Park Companion helper does in a family's park day."
+>
+  <source src="/projects/park-companion/film.mp4" type="video/mp4" />
+</video>
+
+The Demo button at the top opens the working prototype for phone and watch.
+You can play a simulated day in about 100 seconds, step through it
+yourself, and type to the helper.
+
+This is a speculative concept and not an official Disney product. The day is
+simulated on public forecasts, prices are samples, and nothing is booked or
+charged.
+
+## Why I built it
+
+It started with my own family's day at Disneyland Park. We loved it. I also
+spent a good part of it on my phone, working out what came next.
+
+One visit is not evidence, so I read what other guests say: 132 posts and
+reviews, keeping the views that disagreed. Five things come up again and
+again: planning the trip, running the day from a phone, plans that change, a
+family with different ages, and magic that gets missed.
+
+The hypothesis is simple. A helper that carries that work, in the park's
+own style, gives a family more time with what only the park has: the
+stories, the characters and the Cast Members. Success would show in three
+places: the experience (less time planning and on the phone), engagement
+(more characters, Cast Member moments and keepsakes), and satisfaction
+(each person's favourites done, and how the day ends).
+
+## How it works
+
+The work ran as a product process, and this second film walks through it.
+
+<video
+  controls
+  playsInline
+  preload="metadata"
+  poster="/projects/park-companion/film-process-poster.jpg"
+  className="my-6 w-full rounded-lg border border-border/50"
+  aria-label="A two-minute narrated film with captions: how Park Companion was made, from one family visit to the review rounds."
+>
+  <source src="/projects/park-companion/film-process.mp4" type="video/mp4" />
+</video>
+
+- **Evidence.** 21 pain points in five themes, each claim marked as
+  observed, reported or assumed. Some of my own first claims did not hold
+  and were changed.
+- **Who it is for.** Four kinds of family as personas, a journey map of the
+  park day, and a map of what the park app already does, so the idea builds
+  on it.
+- **What to build.** An opportunity tree with 17 solutions scored on reach,
+  impact, confidence and effort. Nine made the first version, all within
+  today's park rules.
+- **Prototype.** Plain JavaScript in one page. An engine plans and re-plans
+  the day from public wait-time forecasts, a helper layer explains each
+  change in plain words, and a parent's yes comes before any booking or
+  purchase. It has 436 automated unit tests and a browser run of the whole
+  day with Playwright. On simulated days for four different families, 61 of
+  65 favourites were done.
+- **Review.** Nine AI reviewers used the prototype hands-on, each reading
+  the helper through one part of what Disney says in public about its
+  mission and values. Over several rounds their score moved from 2.4 to 3.9
+  out of 5. They are AI agents, not guests and not Disney people, so the
+  scores are judgments.
+
+The films are screen captures cut with ffmpeg and narrated with a
+computer-generated voice from ElevenLabs. I built the project with Claude
+Code.
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright)
+contributors, under the Open Database License. Wait times powered by
+[ThemeParks.wiki](https://themeparks.wiki).
+
+## What I learned
+
+**The helper is the product, not the plan.** The first version was sent
+back because it read as a system wearing a theme. The planning had to
+become quiet flow, so that the helper's own words and the delight it makes
+room for lead every screen.
+
+**A fix that only answers its own example is not a fix.** Typed in words
+nobody had planned for, 38 in 100 questions about safety, identity and
+money were answered the right way. After the rules were rebuilt by meaning,
+the reviewers counted about 80 in 100 on 620 new wordings of their own, and
+each round of patches still added a few new collisions. That is why the
+helper I designed for a real product does not rely on rules alone: it is a
+model with written limits, which says what it does not know and hands over
+to a Cast Member when someone may be lost, hurt or unsafe.
+
+**Restraint is part of the magic.** No price on the wrist. Quiet during a
+character meeting. A child can wish, and only a parent can buy. After a no,
+it stops asking.
+
+**What is not known yet.** Everything here is a prototype and simulated
+days. No real family has used it. The next step is interviews with six to
+eight parents, then a pilot that measures planning time, phone time,
+favourites done and how the day ends.
